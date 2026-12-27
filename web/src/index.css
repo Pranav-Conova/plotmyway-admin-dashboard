@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* The agency app's colours and shapes: square corners, grey fills instead of borders. */
+@theme {
+  --color-ink: #15211e;
+  --color-muted: #56645f;
+  --color-line: #d9e0dc;
+  --color-canvas: #f4f5f7;
+  --color-tile: #eceef1;
+  --color-accent: #5b4bd5;
+  --color-accent-strong: #4a3bc4;
+  --color-accent-soft: #ebe8fc;
+  --color-logo: #5e21bc;
+  --font-sans: "Poppins", system-ui, "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .input {
+    background: var(--color-tile);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    width: 100%;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    background: var(--color-tile);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+  }
+  .btn-primary {
+    background: var(--color-accent);
+    color: white;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-accent-strong);
+  }
+  .btn-danger {
+    background: #b91c1c;
+    color: white;
+  }
+  .link {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* So a wide table scrolls inside its card instead of widening the page. */
+main .grid > * {
+  min-width: 0;
+}
