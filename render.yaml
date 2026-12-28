@@ -3,7 +3,7 @@ services:
     name: plotmyway-admin
     runtime: docker
     region: singapore
-    plan: starter
+    plan: free # sleeps after 15 idle minutes; starter stays awake
     healthCheckPath: /api/health
     domains:
       - admin.plotmyway.com
